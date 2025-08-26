@@ -1,0 +1,11 @@
+name: flutter_module_cli
+description: A CLI tool to generate Flutter module folder structure.
+version: 0.0.2
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  args: ^2.4.0
+
+executables:
+  make_module: flutter_module_cli

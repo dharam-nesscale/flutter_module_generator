@@ -1,0 +1,21 @@
+{
+  "roots": [
+    "flutter_module_cli"
+  ],
+  "packages": [
+    {
+      "name": "flutter_module_cli",
+      "version": "0.0.2",
+      "dependencies": [
+        "args"
+      ],
+      "devDependencies": []
+    },
+    {
+      "name": "args",
+      "version": "2.7.0",
+      "dependencies": []
+    }
+  ],
+  "configVersion": 1
+}
