@@ -5,32 +5,39 @@ class ModuleGenerator {
   static void generate(String moduleName, String basePath) {
     final modulePath = '$basePath/$moduleName';
 
-    final folders = [
-      'controllers',
-      'views',
-      'bindings',
-      'providers',
-      'widgets',
-    ];
+    final folders = {
+      'controllers': 'Controller',
+      'views': 'View',
+      'bindings': 'Binding',
+      'providers': 'Provider',
+      'widgets': 'Widget',
+    };
 
-    for (final folder in folders) {
-      final dir = Directory('$modulePath/$folder');
+    final pascalModuleName = pascalCase(moduleName);
+
+    for (final entry in folders.entries) {
+      final dir = Directory('$modulePath/${entry.key}');
       dir.createSync(recursive: true);
 
-      final fileName = '${moduleName}_${folder.substring(0, folder.length - 1)}.dart';
+      final fileName =
+          '${moduleName}_${entry.key.substring(0, entry.key.length - 1)}.dart';
+
       final file = File('${dir.path}/$fileName');
+
+      final className = '$pascalModuleName${entry.value}'; 
+      // e.g. LeaveListController
 
       if (!file.existsSync()) {
         file.writeAsStringSync('''
 /// $fileName for $moduleName module
 
-class ${capitalize(moduleName)}${capitalize(folder.substring(0, folder.length - 1))} {
-  // TODO: implement logic
+class $className {
+  // TODO: implement $className
 }
 ''');
       }
     }
 
-    print('✅ Module "$moduleName" created at $modulePath');
+    print('✅ Module "$pascalModuleName" created at $modulePath');
   }
 }
